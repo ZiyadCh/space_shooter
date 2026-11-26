@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://4udewn7xivqd"]
+
+[ext_resource type="Texture2D" uid="uid://d3rh4glsuixut" path="res://assets/laser_big.png" id="1_2pqqt"]
+[ext_resource type="Script" uid="uid://k6l1ce5cklo8" path="res://fire.gd" id="1_5ltu8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ltu8"]
+size = Vector2(8, 20)
+
+[node name="fire" type="Area2D" unique_id=1492540906]
+position = Vector2(1, 2)
+script = ExtResource("1_5ltu8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1076155835]
+position = Vector2(4, 7.5)
+scale = Vector2(2.0000002, 1.9375)
+texture = ExtResource("1_2pqqt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1734240645]
+position = Vector2(4, 6)
+shape = SubResource("RectangleShape2D_5ltu8")

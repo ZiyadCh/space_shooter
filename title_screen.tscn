@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://d1jiiv1p3oqhh"]
+
+[ext_resource type="Script" uid="uid://dk01t8u2b1qsj" path="res://title_screen.gd" id="1_ak2if"]
+[ext_resource type="FontFile" uid="uid://dh5usycg2tw2y" path="res://assets/fonts/ARCADECLASSIC.TTF" id="1_v6p8y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fc2y1"]
+font = ExtResource("1_v6p8y")
+font_size = 113
+font_color = Color(0, 0, 0, 1)
+outline_size = 9
+outline_color = Color(0.54901963, 0.62352943, 0.99607843, 1)
+
+[node name="title screen" type="Node2D" unique_id=1471746074]
+script = ExtResource("1_ak2if")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1609681550]
+offset_right = 1148.0
+offset_bottom = 645.0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=886723999]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Space
+ Invaders"
+label_settings = SubResource("LabelSettings_fc2y1")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=1674903444]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.6901961, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_pressed_color = Color(0.025965385, 0.6657375, 0.73368615, 1)
+theme_override_fonts/font = ExtResource("1_v6p8y")
+theme_override_font_sizes/font_size = 64
+text = "Play
+"
+
+[connection signal="pressed" from="MarginContainer/Button" to="." method="_on_button_pressed"]
