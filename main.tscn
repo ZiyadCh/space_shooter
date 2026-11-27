@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dyvn827ouuro8" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cr4acs7u0almt" path="res://bullet_catcher.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://njn7ymkuh3a7" path="res://invader.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://dila4fdmgvqx5" path="res://invader_spawner.gd" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b4hnum3brydeu" path="res://assets/space.png" id="4_1bvp3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc2y1"]
 size = Vector2(1166, 20)
@@ -22,6 +25,18 @@ position = Vector2(581, 10)
 shape = SubResource("RectangleShape2D_fc2y1")
 
 [node name="invaderSpawner" type="Node2D" parent="." unique_id=987999245]
-position = Vector2(568, 143)
+position = Vector2(98, 124)
+script = ExtResource("3_lquwl")
+invader_scene = ExtResource("3_h2yge")
+
+[node name="invader" parent="." unique_id=719081645 instance=ExtResource("3_h2yge")]
+visible = false
+position = Vector2(638, 185)
+
+[node name="Space" type="Sprite2D" parent="." unique_id=1884473925]
+z_index = -1
+position = Vector2(574, 273)
+scale = Vector2(9.0390625, 5.929688)
+texture = ExtResource("4_1bvp3")
 
 [connection signal="area_entered" from="BulletCatcher" to="BulletCatcher" method="_on_area_entered"]

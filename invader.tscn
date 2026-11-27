@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://njn7ymkuh3a7"]
+
+[ext_resource type="Script" uid="uid://b4k4osmg0om1m" path="res://invader.gd" id="1_ctdqs"]
+[ext_resource type="Texture2D" uid="uid://dentirjxgcmkl" path="res://assets/green_enemy.png" id="2_ctdqs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66p4y"]
+atlas = ExtResource("2_ctdqs")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uji37"]
+atlas = ExtResource("2_ctdqs")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cs7wy"]
+atlas = ExtResource("2_ctdqs")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fc2y1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66p4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uji37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cs7wy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fc2y1"]
+radius = 17.029387
+
+[node name="invader" type="Area2D" unique_id=765794568]
+script = ExtResource("1_ctdqs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1628976750]
+position = Vector2(12.5, 13)
+scale = Vector2(2.5625, 2.625)
+sprite_frames = SubResource("SpriteFrames_fc2y1")
+autoplay = "default"
+frame_progress = 0.86436015
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1237956883]
+position = Vector2(13, 14)
+shape = SubResource("CircleShape2D_fc2y1")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
